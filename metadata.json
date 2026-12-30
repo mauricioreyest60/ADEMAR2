@@ -1,0 +1,6 @@
+{
+  "name": "ADEMAR 2",
+  "description": "Exclusivo proyecto residencial frente al mar y la ciénaga en Coveñas, Sucre. Arquitectura que respira y amenidades diseñadas para el bienestar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

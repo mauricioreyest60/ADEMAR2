@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  --color-sand: #f7f5ee;
+  --color-ocean: #0b1e33;
+  --color-gold: #c5a059;
+  --color-gold-light: #e0c17e;
+  --color-gold-dark: #997b38;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  color: #0b1e33;
+  background-color: #f7f5ee;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .font-serif {
+  font-family: 'Playfair Display', Georgia, serif;
+}

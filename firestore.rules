@@ -1,0 +1,84 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net (default deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Auth & Role helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Strictly authorized administrator emails (Mauricio Reyes & Carlos Murillo)
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.email == 'mauricioreyest60@gmail.com' ||
+        request.auth.token.email == 'famurillo@gmail.com'
+      );
+    }
+
+    // 2. Connection test route (needed for boot/health checks)
+    match /test/{docId} {
+      allow read: if true;
+    }
+
+    // 3. Project Assets (read is public for rendering, write is authenticated admin)
+    match /assets/{assetId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin() && isValidId(assetId);
+    }
+
+    // 4. Leads
+    match /leads/{leadId} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // 5. Contact Messages
+    match /contact_messages/{msgId} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // 6. Unit Inquiries
+    match /unit_inquiries/{inquiryId} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // 7. Users profiles (private to the user or admin)
+    match /users/{userId} {
+      allow read: if (isSignedIn() && request.auth.uid == userId) || isAdmin();
+      allow write: if (isSignedIn() && request.auth.uid == userId) || isAdmin();
+    }
+
+    // 8. Clients and digital documents folders
+    // CRITICAL SECURITY HARDENING:
+    // - Listing the entire collection is STRICTLY forbidden to anyone except authenticated administrators.
+    // - Individual document get is allowed by exact cédula lookup for owner portal and magic link verification.
+    // - Creating, updating, or deleting client records is STRICTLY restricted to administrators.
+    match /clients/{cedula} {
+      allow list: if isAdmin();
+      allow get: if true;
+      allow create, update, delete: if isAdmin();
+
+      match /documents/{docId} {
+        allow read, write: if isAdmin();
+      }
+    }
+
+    // 9. Client Access Tokens (Magic Link without passwords)
+    // Used to securely authenticate buyers via email link
+    match /client_access_tokens/{tokenId} {
+      allow get, create, update: if true;
+      allow list, delete: if isAdmin();
+    }
+  }
+}

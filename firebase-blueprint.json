@@ -1,0 +1,138 @@
+{
+  "entities": {
+    "ProjectAsset": {
+      "title": "Project Asset",
+      "description": "Represents a media asset uploaded for the project (images, renders, etc.)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "url": { "type": "string" },
+        "type": { "type": "string", "enum": ["image", "pdf", "other"] },
+        "uploadedAt": { "type": "string", "format": "date-time" },
+        "uploadedBy": { "type": "string" }
+      },
+      "required": ["name", "url", "type", "uploadedAt", "uploadedBy"]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "Contact information from potential clients",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "phone", "createdAt"]
+    },
+    "ContactMessage": {
+      "title": "Contact Message",
+      "description": "Messages submitted via the contact form",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "phone", "message", "createdAt"]
+    },
+    "UnitInquiry": {
+      "title": "Unit Inquiry",
+      "description": "Inquiries or reservation intents for specific residence units",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "unitNumber": { "type": "string" },
+        "unitPrice": { "type": "number" },
+        "unitView": { "type": "string" },
+        "action": { "type": "string", "enum": ["separar", "preguntar"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "unitNumber", "unitPrice", "unitView", "action", "createdAt"]
+    },
+    "User": {
+      "title": "User",
+      "description": "Customer account details",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "cedula": { "type": "string" },
+        "phone": { "type": "string" },
+        "status": { "type": "string", "enum": ["en_proceso_separacion", "separado"] },
+        "contratoUrl": { "type": "string" },
+        "signedContratoUrl": { "type": "string" },
+        "role": { "type": "string", "enum": ["client", "admin"] },
+        "purchasedUnits": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Client": {
+      "title": "Client",
+      "description": "Official buyer record and digital documents folder",
+      "type": "object",
+      "properties": {
+        "cedula": { "type": "string" },
+        "fullName": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "apartment": { "type": "string" },
+        "status": { "type": "string", "enum": ["separado", "en_proceso", "activo"] },
+        "documents": { "type": "array" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["cedula", "fullName"]
+    },
+    "ClientAccessToken": {
+      "title": "Client Access Token",
+      "description": "One-time secure token for passwordless email link authentication",
+      "type": "object",
+      "properties": {
+        "cedula": { "type": "string" },
+        "email": { "type": "string" },
+        "token": { "type": "string" },
+        "expiresAt": { "type": "number" },
+        "used": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["cedula", "token", "expiresAt"]
+    }
+  },
+  "firestore": {
+    "assets": {
+      "schema": "ProjectAsset",
+      "description": "Collection of media assets for the project"
+    },
+    "leads": {
+      "schema": "Lead",
+      "description": "Collection of contact inquiries"
+    },
+    "contact_messages": {
+      "schema": "ContactMessage",
+      "description": "Collection of messages submitted via the contact form"
+    },
+    "unit_inquiries": {
+      "schema": "UnitInquiry",
+      "description": "Collection of inquiries or reservation intents for specific residence units"
+    },
+    "users": {
+      "schema": "User",
+      "description": "Registered clients and admins"
+    },
+    "clients": {
+      "schema": "Client",
+      "description": "Official buyer records and private folders"
+    },
+    "client_access_tokens": {
+      "schema": "ClientAccessToken",
+      "description": "Temporary magic link tokens for owner authentication"
+    }
+  }
+}
